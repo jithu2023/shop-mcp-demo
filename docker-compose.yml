@@ -1,0 +1,17 @@
+services:
+  shop:
+    build: .
+    command: python -m shop_mcp.shop_api
+    environment:
+      HOST: 0.0.0.0
+      SHOP_API_KEY: ${SHOP_API_KEY:?set it in .env}
+  mcp:
+    build: .
+    depends_on: [shop]
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      HOST: 0.0.0.0
+      MCP_TRANSPORT: http
+      MCP_TOKEN: ${MCP_TOKEN:?set it in .env}
+      SHOP_API_URL: http://shop:8100
+      SHOP_API_KEY: ${SHOP_API_KEY}
